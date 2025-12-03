@@ -1,0 +1,12 @@
+package com.example.screemfrases.repository;
+
+import com.example.screemfrases.dto.FrasesDTO;
+import com.example.screemfrases.model.Frases;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+
+public interface FrasesRepository extends JpaRepository<Frases, Long> {
+
+    @Query(value = "SELECT * FROM frases ORDER BY RANDOM() LIMIT 1", nativeQuery = true)
+    Frases fraseAleatoria();
+}
